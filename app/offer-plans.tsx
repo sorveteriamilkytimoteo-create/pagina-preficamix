@@ -19,7 +19,7 @@ export function OfferPlans({ essentialUrl, completeUrl }: { essentialUrl: string
       <article className="pm-plan">
         <span className="pm-plan-eyebrow">ESSENCIAL</span>
         <h3>Precificação sem achismo</h3>
-        <div className="pm-plan-price">R$ 37<span>,00</span></div>
+        <div className="pm-plan-price">R$ 47<span>,00</span></div>
         <p>Pagamento único. Acesso ao Precifica Mix no navegador.</p>
         <ul>
           <li>✓ Fichas técnicas e custo real</li>
