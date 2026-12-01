@@ -24,7 +24,7 @@ const softwareSchema = {
     "Ferramenta de precificação, fichas técnicas e controle de estoque para hamburguerias.",
   offers: {
     "@type": "Offer",
-    price: "37.00",
+    price: "47.00",
     priceCurrency: "BRL",
     url: CHECKOUT_URL,
   },
@@ -209,7 +209,7 @@ const faqs = [
     answer: "Não. Você informa o que paga nos insumos e embalagens, e o Precifica Mix faz os cálculos automaticamente.",
   },
   {
-    question: "O que o plano Completo (R$ 67) ganha a mais que o Essencial (R$ 37)?",
+    question: "O que o plano Completo (R$ 67) ganha a mais que o Essencial (R$ 47)?",
     answer: "Além do app Precifica Mix, o Completo inclui um PDF com 30 fichas técnicas de hamburgueria e 30 dias de acesso ao Gestão Mix com cardápio digital e recursos para otimizar vendas.",
   },
   {
@@ -627,7 +627,7 @@ export default function Home() {
             <Brand />
             <span className="section-kicker">BLACK FRIDAY · PAGAMENTO ÚNICO</span>
             <h2>Escolha seu plano e otimize suas vendas.</h2>
-            <p>Comece com o Essencial por R$ 37 ou leve o Completo por R$ 67 com 30 fichas técnicas + 30 dias de Gestão Mix com cardápio digital.</p>
+            <p>Comece com o Essencial por R$ 47 ou leve o Completo por R$ 67 com 30 fichas técnicas + 30 dias de Gestão Mix com cardápio digital.</p>
             <ul className="offer-benefits">
               <li><CheckIcon /> Precificação por canal (17,19% iFood)</li>
               <li><CheckIcon /> Fichas técnicas e margem real</li>
