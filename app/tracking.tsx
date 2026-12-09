@@ -9,7 +9,7 @@ import {
 
 const TRACKING_STORAGE_KEY = "precifica_mix_sales_tracking";
 const CHECKOUT_DEDUPLICATION_MS = 1_500;
-const OFFER_VALUE = 37;
+const OFFER_VALUE = 47;
 const TIKTOK_PIXEL_ID = "DBBMRA3C77U8I4RIUQ20";
 
 const knownTrackingKeys = new Set([

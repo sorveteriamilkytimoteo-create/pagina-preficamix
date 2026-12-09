@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { OfferPlans } from "./offer-plans";
+import { OfferCard } from "./offer-plans";
 import { RecentSaleNotification } from "./recent-sale-notification";
 import { DirectWhatsAppButton } from "./direct-whatsapp-button";
 import {
@@ -11,8 +11,6 @@ import {
 const CHECKOUT_URL =
   process.env.NEXT_PUBLIC_HOTMART_CHECKOUT_URL ||
   "https://pay.hotmart.com/D106845746F?off=dbag2uwj&checkoutMode=10";
-
-const COMPLETE_CHECKOUT_URL = "https://pay.hotmart.com/D106845746F?off=vmyz2iyc&checkoutMode=10";
 
 const softwareSchema = {
   "@context": "https://schema.org",
@@ -165,9 +163,29 @@ const features = [
     text: "Subiu o preço do insumo? Recalcule o impacto nos produtos em poucos cliques.",
   },
   {
-    icon: "✓",
-    title: "Cardápio digital no Completo",
-    text: "No plano Completo, ganhe 30 dias de Gestão Mix com cardápio digital para otimizar vendas.",
+    icon: "%",
+    title: "Lucro líquido, CMV e markup",
+    text: "Veja em cada canal a margem real, o CMV, o markup e quanto sobra em R$ por lanche.",
+  },
+  {
+    icon: "⚡",
+    title: "Simulador de choque de custos",
+    text: "Simule a alta dos insumos e veja o novo preço ideal antes de mexer no cardápio.",
+  },
+  {
+    icon: "◎",
+    title: "Preço que fecha bonito",
+    text: "Arredonde para .90, .95 ou .99 e deixe o preço pronto para publicar.",
+  },
+  {
+    icon: "◷",
+    title: "Histórico de custos",
+    text: "Acompanhe como os custos dos insumos mudaram e por que você ajustou cada preço.",
+  },
+  {
+    icon: "$",
+    title: "Quanto você ganha a mais",
+    text: "Compare o preço atual com o recomendado e veja o acréscimo de lucro por mês e por ano.",
   },
 ];
 
@@ -198,8 +216,8 @@ const salesChannels = [
   },
   {
     icon: "▣",
-    title: "Balcão e cardápio digital",
-    text: "Padronize preços no balcão e leve sua operação com o Gestão Mix no plano Completo.",
+    title: "Balcão e retirada",
+    text: "Defina o preço do balcão com margem líquida real e use-o como base para os demais canais.",
   },
 ];
 
@@ -209,12 +227,16 @@ const faqs = [
     answer: "Não. Você informa o que paga nos insumos e embalagens, e o Precifica Mix faz os cálculos automaticamente.",
   },
   {
-    question: "O que o plano Completo (R$ 67) ganha a mais que o Essencial (R$ 47)?",
-    answer: "Além do app Precifica Mix, o Completo inclui um PDF com 30 fichas técnicas de hamburgueria e 30 dias de acesso ao Gestão Mix com cardápio digital e recursos para otimizar vendas.",
+    question: "O que eu recebo pelos R$ 47?",
+    answer: "O app Precifica Mix completo (fichas técnicas, preço por canal, simulador de custos, estoque e histórico), as videoaulas, o suporte no WhatsApp e o bônus de 30 fichas técnicas de hamburgueria.",
   },
   {
-    question: "Os 30 dias de Gestão Mix viram cobrança automática?",
-    answer: "Não. O pagamento do Precifica Mix é único e os 30 dias de Gestão Mix não têm cobrança automática; a continuidade após o período é opcional.",
+    question: "O que vem nas 30 fichas técnicas?",
+    answer: "Um PDF com 20 lanches, 5 porções e 5 combos. Cada ficha traz insumos, quantidades, custo, preço no balcão e dois preços de iFood (entrega própria e parceira). Os valores são de referência e você ajusta com os seus preços no app.",
+  },
+  {
+    question: "Tem mensalidade ou cobrança extra?",
+    answer: "Não. O pagamento é único, de R$ 47, com acesso imediato após a compra.",
   },
   {
     question: "Já vem com insumos cadastrados e taxa do iFood?",
@@ -294,10 +316,10 @@ export default function Home() {
       <section className="hero" data-reveal>
         <div className="container hero-grid">
           <div className="hero-copy">
-            <div className="eyebrow"><span>BF</span> BLACK FRIDAY · HAMBURGUERIAS E LANCHONETES</div>
+            <div className="eyebrow"><span>✓</span> PARA HAMBURGUERIAS E LANCHONETES · PAGAMENTO ÚNICO</div>
             <h1>Faturamento não é lucro. Descubra o <em>preço certo</em> dos seus lanches.</h1>
             <p className="hero-lead">
-              Calcule custo real, margem e preço ideal para balcão e iFood em minutos — e no plano Completo leve <strong>30 dias de Gestão Mix com cardápio digital</strong>.
+              Descubra quanto cada lanche lucra de verdade, o preço ideal para balcão e iFood e quanto você perde com o preço errado, em minutos. <strong>Bônus: 30 fichas técnicas prontas.</strong>
             </p>
           </div>
           <ProductMockup />
@@ -305,10 +327,10 @@ export default function Home() {
             <div className="hero-benefits">
               <span><CheckIcon /> Custo por lanche</span>
               <span><CheckIcon /> Taxa iFood 17,19%</span>
-              <span><CheckIcon /> Cardápio digital no Completo</span>
+              <span><CheckIcon /> Bônus: 30 fichas prontas</span>
             </div>
             <a className="primary-cta" href="#oferta">
-              QUERO APROVEITAR A BLACK FRIDAY <span>→</span>
+              QUERO PRECIFICAR CERTO POR R$ 47 <span>→</span>
             </a>
             <HeroSocialProof />
             <p className="microcopy"><span aria-hidden="true">🔒</span> Pagamento único · Compra segura pela Hotmart · Garantia de 7 dias</p>
@@ -319,9 +341,9 @@ export default function Home() {
       <section className="trust-strip" aria-label="Benefícios de compra">
         <div className="container trust-grid">
           <div><b>✓</b><span><strong>Pagamento único</strong><small>Sem mensalidade ou fidelidade</small></span></div>
-          <div><b className="client-count">+200</b><span><strong>Clientes ativos</strong><small>Operações ajustando margens</small></span></div>
+          <div><b className="client-count">+5.000</b><span><strong>Hamburguerias e lanchonetes</strong><small>Já precificam com o Precifica Mix</small></span></div>
           <div><b>✓</b><span><strong>Garantia de 7 dias</strong><small>Teste sem risco na Hotmart</small></span></div>
-          <div><b>✓</b><span><strong>Gestão Mix + Cardápio</strong><small>30 dias grátis no plano Completo</small></span></div>
+          <div><b>✓</b><span><strong>Bônus: 30 fichas técnicas</strong><small>20 lanches, 5 porções e 5 combos</small></span></div>
         </div>
       </section>
 
@@ -329,7 +351,7 @@ export default function Home() {
         <div className="container credibility-grid">
           <div><strong>Operação real</strong><span>Criado por quem vive food service</span></div>
           <div><strong>Sem planilha complexa</strong><span>Sistema guiado no navegador</span></div>
-          <div><strong>Foco em lucro real</strong><span>Balcão, delivery e cardápio digital</span></div>
+          <div><strong>Foco em lucro real</strong><span>Balcão, iFood e maquininha na conta</span></div>
         </div>
       </section>
 
@@ -372,9 +394,9 @@ export default function Home() {
             <ul className="check-list">
               <li><CheckIcon /><span><strong>Custos atualizados rápido</strong><small>Ajuste o preço do insumo e veja o impacto nos lanches.</small></span></li>
               <li><CheckIcon /><span><strong>Margem clara por canal</strong><small>Evite perder lucro com taxas e embalagens esquecidas.</small></span></li>
-              <li><CheckIcon /><span><strong>Mais vendas com o Gestão Mix</strong><small>No plano Completo, leve 30 dias com cardápio digital para otimizar pedidos.</small></span></li>
+              <li><CheckIcon /><span><strong>Fichas prontas de bônus</strong><small>30 fichas de hamburgueria para você adaptar e sair precificando.</small></span></li>
             </ul>
-            <a className="text-cta" href="#oferta">VER OFERTA DE BLACK FRIDAY <span>→</span></a>
+            <a className="text-cta" href="#oferta">QUERO O MEU POR R$ 47 <span>→</span></a>
           </div>
           <MiniPricingScreen />
         </div>
@@ -384,7 +406,7 @@ export default function Home() {
         <div className="container">
           <div className="section-heading centered">
             <span className="section-kicker">TUDO O QUE VOCÊ PRECISA</span>
-            <h2>Controle total do cardápio em <em>poucos minutos.</em></h2>
+            <h2>Tudo o que o sistema faz <em>pelo seu lucro.</em></h2>
           </div>
           <div className="features-grid">
             {features.map((feature) => (
@@ -485,11 +507,43 @@ export default function Home() {
                 <li><b>✓</b> Margem definida por canal de venda</li>
                 <li><b>✓</b> Corrige preços antes de perder</li>
                 <li><b>✓</b> Fichas técnicas e estoque organizados</li>
-                <li><b>✓</b> No Completo: Gestão Mix + cardápio digital</li>
+                <li><b>✓</b> Quanto ganha a mais por mês, em R$</li>
               </ul>
             </article>
           </div>
-          <a className="secondary-cta" href="#oferta">ESCOLHER MEU PLANO DE BLACK FRIDAY <span>→</span></a>
+          <a className="secondary-cta" href="#oferta">QUERO PRECIFICAR CERTO <span>→</span></a>
+        </div>
+      </section>
+
+      <section className="bonus-section section-space" data-reveal>
+        <div className="container">
+          <div className="section-heading centered">
+            <span className="section-kicker">BÔNUS INCLUÍDO NOS R$ 47</span>
+            <h2>30 fichas técnicas prontas: <em>copie, ajuste e já saia com o preço certo.</em></h2>
+            <p>Um PDF com 20 lanches, 5 porções e 5 combos. Cada ficha mostra o que vai no produto, quanto custa e por quanto vender no balcão e no iFood.</p>
+          </div>
+          <div className="bonus-grid">
+            <figure className="bonus-cover">
+              <Image src="/bonus-capa-pdf.jpg" alt="Capa do bônus: 30 fichas técnicas de hamburgueria" width={720} height={1017} sizes="(max-width: 900px) 70vw, 300px" />
+              <figcaption>PDF · 21 páginas</figcaption>
+            </figure>
+            <div className="bonus-shots">
+              <figure>
+                <Image src="/bonus-ficha-xbacon.jpg" alt="Ficha técnica do X-Bacon com insumos, custo e preços por canal" width={900} height={550} sizes="(max-width: 900px) 92vw, 520px" />
+                <figcaption><strong>Ficha completa</strong> Insumos, gramaturas, custo e preço no balcão e nos dois tipos de entrega do iFood, com o lucro em R$.</figcaption>
+              </figure>
+              <figure>
+                <Image src="/bonus-ficha-combo.jpg" alt="Ficha do Combo Smash Duplo com preço do combo e economia do cliente" width={900} height={440} sizes="(max-width: 900px) 92vw, 520px" />
+                <figcaption><strong>Combos que vendem mais</strong> Veja o preço do combo e quanto o cliente economiza, sem abrir mão da sua margem.</figcaption>
+              </figure>
+              <figure>
+                <Image src="/bonus-resumo-cardapio.jpg" alt="Tabela com custo e preço de todos os produtos do cardápio" width={900} height={603} sizes="(max-width: 900px) 92vw, 520px" />
+                <figcaption><strong>Cardápio inteiro numa tabela</strong> O resumo das 30 fichas, com custo e preço de cada produto por canal.</figcaption>
+              </figure>
+            </div>
+          </div>
+          <p className="bonus-note">Valores de referência do Brasil (nov/2026), com taxas de referência do iFood de 15,2% (entrega própria) e 26,2% (entrega parceira). No Precifica Mix você cadastra seus insumos e configura a taxa do seu contrato, e o app recalcula cada ficha.</p>
+          <a className="secondary-cta" href="#oferta">QUERO O SISTEMA + 30 FICHAS POR R$ 47 <span>→</span></a>
         </div>
       </section>
 
@@ -622,31 +676,13 @@ export default function Home() {
       </section>
 
       <section id="oferta" className="offer-section section-space">
-        <div className="container offer-wrap">
-          <div className="offer-copy">
-            <Brand />
-            <span className="section-kicker">BLACK FRIDAY · PAGAMENTO ÚNICO</span>
-            <h2>Escolha seu plano e otimize suas vendas.</h2>
-            <p>Comece com o Essencial por R$ 47 ou leve o Completo por R$ 67 com 30 fichas técnicas + 30 dias de Gestão Mix com cardápio digital.</p>
-            <ul className="offer-benefits">
-              <li><CheckIcon /> Precificação por canal (17,19% iFood)</li>
-              <li><CheckIcon /> Fichas técnicas e margem real</li>
-              <li><CheckIcon /> 50 insumos prontos para importar</li>
-              <li><CheckIcon /> Estoque, aulas e suporte</li>
-              <li><CheckIcon /> +30 fichas técnicas (Plano Completo)</li>
-              <li><CheckIcon /> Gestão Mix + cardápio digital (30 dias)</li>
-              <li><CheckIcon /> Sem cobrança automática após 30 dias</li>
-              <li><CheckIcon /> Garantia de 7 dias na Hotmart</li>
-            </ul>
+        <div className="container offer-wrap offer-wrap-single">
+          <div className="offer-head">
+            <span className="section-kicker">OFERTA ÚNICA · PAGAMENTO ÚNICO</span>
+            <h2>Pare de trabalhar no escuro. Veja o lucro real de cada lanche ainda hoje.</h2>
+            <p>Você coloca os custos, o Precifica Mix mostra a margem, o preço certo por canal e quanto o erro está custando por mês. Tudo por R$ 47, uma vez só, com garantia de 7 dias.</p>
           </div>
-          <div className="offer-card-column">
-            <div className="mobile-offer-headline">
-              <span>BLACK FRIDAY · PAGAMENTO ÚNICO</span>
-              <h2>Dois planos para precificar e vender melhor.</h2>
-              <p>No Completo (R$ 67), ganhe 30 fichas + 30 dias de Gestão Mix com cardápio digital.</p>
-            </div>
-            <OfferPlans essentialUrl={CHECKOUT_URL} completeUrl={COMPLETE_CHECKOUT_URL} />
-          </div>
+          <OfferCard checkoutUrl={CHECKOUT_URL} />
         </div>
       </section>
 
@@ -655,7 +691,7 @@ export default function Home() {
           <div className="faq-heading">
             <span className="section-kicker">DÚVIDAS RÁPIDAS</span>
             <h2>Tudo claro antes de começar.</h2>
-            <p>Respostas diretas sobre planos, cardápio digital e garantia.</p>
+            <p>Respostas diretas sobre a oferta, o bônus e a garantia.</p>
             <a href="https://wa.me/5531983238881?text=Ol%C3%A1%21%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20Precifica%20Mix." target="_blank" rel="noreferrer">FALAR NO WHATSAPP <span>→</span></a>
           </div>
           <div className="faq-list">
@@ -672,11 +708,11 @@ export default function Home() {
       <section className="final-cta">
         <div className="container final-card">
           <div>
-            <span className="section-kicker">BLACK FRIDAY · MARGEM E VENDAS SOB CONTROLE</span>
+            <span className="section-kicker">MARGEM SOB CONTROLE</span>
             <h2>Pare de perder lucro no preço do lanche.</h2>
-            <p>Calcule certo no Precifica Mix e leve o Gestão Mix com cardápio digital no plano Completo para otimizar suas vendas.</p>
+            <p>Calcule certo no Precifica Mix, leve 30 fichas técnicas de bônus e teste com 7 dias de garantia.</p>
           </div>
-          <a href="#oferta">VER PLANOS AGORA <span>→</span></a>
+          <a href="#oferta">QUERO MEU ACESSO POR R$ 47 <span>→</span></a>
         </div>
       </section>
 
