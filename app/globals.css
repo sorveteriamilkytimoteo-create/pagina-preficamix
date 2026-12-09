@@ -1019,3 +1019,16 @@ footer { padding: 34px 0; border-top: 1px solid #e5e9e7; background: #fbfcfc; }.
 .pm-bonus-shots{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex-basis:100%;margin-top:4px}.pm-offer-bonus{flex-wrap:wrap}.pm-bonus-shots img{width:100%;height:auto;border-radius:7px;border:1px solid #cfe3d7}
 @media(max-width:900px){.bonus-grid{grid-template-columns:1fr;gap:22px}.bonus-cover{position:static;width:min(62%,260px);margin:0 auto}.bonus-shots{grid-template-columns:1fr}.bonus-shots figure:nth-child(3){grid-column:auto}}
 .pm-offer-bonus>span{flex:1 1 150px;min-width:0}.pm-offer-bonus>img{width:78px;height:auto;aspect-ratio:78/110;object-fit:cover}
+
+/* Vídeo demo + reforço de garantia */
+.demo-video-section { padding: 56px 0; background: linear-gradient(180deg, #f4fbf7, #fff); }
+.demo-video-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: center; }
+.demo-video-copy h2 { margin: 10px 0 18px; font-size: clamp(28px, 4vw, 42px); line-height: 1.1; letter-spacing: -1px; }
+.demo-video-copy h2 em { color: var(--green); font-style: normal; }
+.demo-video-copy .check-list { margin-bottom: 22px; }
+.demo-video-frame { justify-self: center; width: min(100%, 340px); border-radius: 26px; overflow: hidden; background: #062d26; box-shadow: 0 28px 60px rgba(6,68,53,.28); border: 6px solid #062d26; }
+.demo-video-frame video { display: block; width: 100%; aspect-ratio: 9 / 16; background: #062d26; }
+.pm-offer-guarantee { display: flex; gap: 14px; align-items: center; margin: 14px 0 6px; padding: 14px 16px; border-radius: 14px; background: #ecfbf3; border: 2px solid #22c55e; color: #0b3b2e; text-align: left; font-size: 14px; line-height: 1.4; }
+.pm-offer-guarantee b { flex: 0 0 auto; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: #22c55e; color: #052e16; font-size: 24px; }
+.pm-offer-guarantee strong { display: block; font-size: 16px; }
+@media (max-width: 820px) { .demo-video-grid { grid-template-columns: 1fr; gap: 28px; } .demo-video-frame { order: -1; } }

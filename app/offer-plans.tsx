@@ -86,6 +86,10 @@ export function OfferCard({ checkoutUrl }: { checkoutUrl: string }) {
       <TrackedCheckoutLink className="pm-plan-btn pm-offer-btn" baseUrl={checkoutUrl} offerValue={OFFER_PRICE}>
         QUERO PRECIFICAR CERTO POR R$ 47 →
       </TrackedCheckoutLink>
+      <div className="pm-offer-guarantee">
+        <b>7</b>
+        <span><strong>Risco zero: 7 dias de garantia</strong>Não gostou? Devolvemos o seu dinheiro. Você testa com seus próprios lanches e só fica se enxergar o lucro.</span>
+      </div>
       <small className="pm-offer-secure">
         🔒 Compra segura pela Hotmart · Garantia incondicional de 7 dias: se não fizer sentido, você pede o reembolso.
       </small>

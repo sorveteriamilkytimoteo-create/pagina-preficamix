@@ -333,7 +333,28 @@ export default function Home() {
               QUERO PRECIFICAR CERTO POR R$ 47 <span>→</span>
             </a>
             <HeroSocialProof />
-            <p className="microcopy"><span aria-hidden="true">🔒</span> Pagamento único · Compra segura pela Hotmart · Garantia de 7 dias</p>
+            <p className="microcopy"><span aria-hidden="true">🔒</span> Pagamento único · Suporte no WhatsApp · 7 dias de garantia: não gostou, devolvemos</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="demo-video-section" aria-labelledby="demo-title" data-reveal>
+        <div className="container demo-video-grid">
+          <div className="demo-video-copy">
+            <span className="section-kicker">VEJA FUNCIONANDO · 1 MINUTO</span>
+            <h2 id="demo-title">Assista ao Precifica Mix calculando o preço de um <em>X-Bacon de verdade.</em></h2>
+            <ul className="check-list">
+              <li><CheckIcon /><span><strong>Custo real do lanche em segundos</strong><small>Ficha técnica com perdas e embalagem.</small></span></li>
+              <li><CheckIcon /><span><strong>Preço certo no balcão e no iFood</strong><small>Com a taxa já embutida na conta.</small></span></li>
+              <li><CheckIcon /><span><strong>Quanto o preço errado custa por mês</strong><small>Veja o dinheiro que fica na mesa.</small></span></li>
+            </ul>
+            <a className="primary-cta" href="#oferta">QUERO O MEU POR R$ 47 <span>→</span></a>
+            <p className="microcopy">Videoaulas + suporte no WhatsApp + 7 dias de garantia</p>
+          </div>
+          <div className="demo-video-frame">
+            <video controls playsInline preload="metadata" poster="/demo-precifica-mix-poster.jpg">
+              <source src="/demo-precifica-mix.mp4" type="video/mp4" />
+            </video>
           </div>
         </div>
       </section>
@@ -659,16 +680,16 @@ export default function Home() {
             </article>
             <article>
               <span aria-hidden="true">♥</span>
-              <h3>Suporte humano</h3>
-              <p>Atendimento direto para tirar dúvidas sobre o uso do sistema.</p>
+              <h3>Suporte no WhatsApp</h3>
+              <p>Travou em algo? Chame no WhatsApp e fale com uma pessoa de verdade, que te ajuda a configurar e a usar.</p>
             </article>
           </div>
           <div className="guarantee-banner">
             <strong>7</strong>
             <div>
               <span>GARANTIA INCONDICIONAL DE 7 DIAS</span>
-              <h3>Teste o Precifica Mix sem risco.</h3>
-              <p>Cadastre seus lanches, confira suas margens e, se não fizer sentido para o seu negócio, peça o reembolso dentro do prazo da garantia.</p>
+              <h3>Quem corre risco hoje é você, continuando sem saber quanto sobra.</h3>
+              <p>Use por 7 dias, cadastre seus lanches e confira suas margens. Se não gostar, devolvemos o seu dinheiro, sem perguntas e sem burocracia. Você só tem a ganhar: ou descobre onde está perdendo lucro, ou não paga nada.</p>
             </div>
             <a href="#oferta">QUERO COMEÇAR SEM RISCO <span>→</span></a>
           </div>
@@ -680,7 +701,7 @@ export default function Home() {
           <div className="offer-head">
             <span className="section-kicker">OFERTA ÚNICA · PAGAMENTO ÚNICO</span>
             <h2>Pare de trabalhar no escuro. Veja o lucro real de cada lanche ainda hoje.</h2>
-            <p>Você coloca os custos, o Precifica Mix mostra a margem, o preço certo por canal e quanto o erro está custando por mês. Tudo por R$ 47, uma vez só, com garantia de 7 dias.</p>
+            <p>Você coloca os custos, o Precifica Mix mostra a margem, o preço certo por canal e quanto o erro está custando por mês. Tudo por R$ 47, uma vez só, com videoaulas, suporte no WhatsApp e 7 dias de garantia: se não gostar, devolvemos o seu dinheiro.</p>
           </div>
           <OfferCard checkoutUrl={CHECKOUT_URL} />
         </div>
@@ -710,7 +731,7 @@ export default function Home() {
           <div>
             <span className="section-kicker">MARGEM SOB CONTROLE</span>
             <h2>Pare de perder lucro no preço do lanche.</h2>
-            <p>Calcule certo no Precifica Mix, leve 30 fichas técnicas de bônus e teste com 7 dias de garantia.</p>
+            <p>Por R$ 47 você leva o app, 30 fichas técnicas de bônus, videoaulas e suporte no WhatsApp. Teste por 7 dias: se não gostar, devolvemos o seu dinheiro.</p>
           </div>
           <a href="#oferta">QUERO MEU ACESSO POR R$ 47 <span>→</span></a>
         </div>
