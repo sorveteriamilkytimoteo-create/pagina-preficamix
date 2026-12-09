@@ -3,50 +3,26 @@ import { TrackedCheckoutLink } from "./tracking";
 const OFFER_PRICE = 47;
 
 const stack = [
-  {
-    title: "App Precifica Mix completo",
-    text: "Fichas técnicas, custo real, CMV, margem líquida, markup e lucro em R$ por lanche.",
-  },
-  {
-    title: "Preço certo por canal",
-    text: "Balcão, iFood (17,19%), 99Food e maquininha, cada um com a sua margem.",
-  },
-  {
-    title: "Simulador de choque de custos",
-    text: "A carne subiu? Veja o novo preço ideal sem mexer no seu estoque.",
-  },
-  {
-    title: "Impacto em R$ por mês e por ano",
-    text: "Compare o preço atual com o recomendado e veja quanto você deixa de ganhar.",
-  },
-  {
-    title: "50 insumos prontos + estoque",
-    text: "Comece em minutos e acompanhe entradas, saídas e histórico de custos.",
-  },
-  {
-    title: "Videoaulas e suporte no WhatsApp",
-    text: "Passo a passo para cadastrar e precificar, com ajuda humana quando precisar.",
-  },
+  { title: "App Precifica Mix completo", text: "Custo, margem e lucro em R$ por lanche." },
+  { title: "Preço certo por canal", text: "Balcão, iFood, 99Food e maquininha." },
+  { title: "Simulador de custos", text: "A carne subiu? Veja o novo preço na hora." },
+  { title: "Impacto por mês e por ano", text: "Quanto o preço errado te custa." },
+  { title: "50 insumos prontos + estoque", text: "Comece em minutos." },
+  { title: "Videoaulas + suporte no WhatsApp", text: "Passo a passo e ajuda de verdade." },
 ];
 
 const discoveries = [
-  "Quanto você realmente lucra em cada lanche, em R$ e em %",
-  "Qual produto do cardápio está dando prejuízo",
-  "Quanto cobrar no iFood para a taxa não sair do seu bolso",
-  "Quanto você deixa de ganhar por mês com o preço errado",
+  "Quanto cada lanche lucra de verdade",
+  "Qual item do cardápio dá prejuízo",
+  "Quanto cobrar no iFood sem perder margem",
+  "Quanto você deixa de ganhar por mês",
 ];
 
 export function OfferCard({ checkoutUrl }: { checkoutUrl: string }) {
   return (
     <div className="pm-offer" aria-label="Oferta Precifica Mix">
-      <span className="pm-offer-ribbon">OFERTA ÚNICA · PAGAMENTO ÚNICO</span>
-      <span className="pm-plan-eyebrow">PRECIFICA MIX + BÔNUS</span>
-      <h3>Tudo para precificar seus lanches com lucro, por menos de R$ 1,60 ao dia.</h3>
-
-      <div className="pm-offer-price">
-        <strong>R$ {OFFER_PRICE}<span>,00</span></strong>
-        <small>uma vez só · sem mensalidade · acesso imediato</small>
-      </div>
+      <span className="pm-offer-ribbon">TUDO O QUE VOCÊ LEVA</span>
+      <h3>Tudo para precificar seus lanches com lucro.</h3>
 
       <div className="pm-offer-discover">
         <b>NO PRIMEIRO DIA VOCÊ DESCOBRE</b>
@@ -70,7 +46,7 @@ export function OfferCard({ checkoutUrl }: { checkoutUrl: string }) {
         <img src="/bonus-capa-pdf.jpg" alt="Capa do bônus com 30 fichas técnicas de hamburgueria" />
         <span>
           <b>BÔNUS INCLUÍDO</b>
-          30 fichas técnicas em PDF: 20 lanches, 5 porções e 5 combos com custo, preço no balcão e preço no iFood para você adaptar.
+          30 fichas técnicas prontas de hamburgueria, com custo e preço no balcão e no iFood.
         </span>
         <div className="pm-bonus-shots">
           <img src="/bonus-ficha-xbacon.jpg" alt="Ficha técnica do X-Bacon" />
@@ -78,21 +54,20 @@ export function OfferCard({ checkoutUrl }: { checkoutUrl: string }) {
         </div>
       </div>
 
-      <div className="pm-offer-math">
-        Se você corrigir só <b>R$ 3</b> em um lanche, o Precifica Mix se paga em cerca de <b>16 vendas</b>.
-        <small>Exemplo educativo. O resultado real depende da sua operação.</small>
+      <div className="pm-offer-guarantee">
+        <b>7</b>
+        <span><strong>Risco zero: 7 dias de garantia</strong>Não gostou? Devolvemos o seu dinheiro.</span>
+      </div>
+
+      <div className="pm-offer-price">
+        <strong>R$ {OFFER_PRICE}<span>,00</span></strong>
+        <small>uma vez só · sem mensalidade · acesso imediato</small>
       </div>
 
       <TrackedCheckoutLink className="pm-plan-btn pm-offer-btn" baseUrl={checkoutUrl} offerValue={OFFER_PRICE}>
-        QUERO PRECIFICAR CERTO POR R$ 47 →
+        QUERO PRECIFICAR CERTO →
       </TrackedCheckoutLink>
-      <div className="pm-offer-guarantee">
-        <b>7</b>
-        <span><strong>Risco zero: 7 dias de garantia</strong>Não gostou? Devolvemos o seu dinheiro. Você testa com seus próprios lanches e só fica se enxergar o lucro.</span>
-      </div>
-      <small className="pm-offer-secure">
-        🔒 Compra segura pela Hotmart · Garantia incondicional de 7 dias: se não fizer sentido, você pede o reembolso.
-      </small>
+      <small className="pm-offer-secure">🔒 Compra segura pela Hotmart</small>
     </div>
   );
 }

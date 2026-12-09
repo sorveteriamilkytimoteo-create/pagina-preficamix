@@ -44,80 +44,6 @@ function CheckIcon() {
   return <span className="check-icon" aria-hidden="true">✓</span>;
 }
 
-function ProductMockup() {
-  const ingredients = [
-    ["Pão brioche", "1 un", "R$ 1,42"],
-    ["Carne artesanal", "160 g", "R$ 4,96"],
-    ["Queijo", "2 fatias", "R$ 1,20"],
-    ["Molho da casa", "30 g", "R$ 0,98"],
-    ["Embalagem", "1 un", "R$ 1,15"],
-  ];
-
-  return (
-    <div className="product-stage" aria-label="Ficha técnica e precificação de um hambúrguer artesanal no Precifica Mix">
-      <p className="product-demo-label">Veja o sistema calculando um hambúrguer artesanal na prática.</p>
-      <div className="glow glow-one" />
-      <div className="glow glow-two" />
-      <div className="browser-shell">
-        <div className="browser-bar">
-          <span /><span /><span />
-          <div className="browser-address">app.precificamix.com.br</div>
-        </div>
-        <div className="app-shell">
-          <aside className="app-sidebar">
-            <div className="mini-brand"><b>P</b><span>Precifica<span>Mix</span></span></div>
-            {['Visão Geral', 'Insumos', 'Produtos', 'Precificação', 'Estoque'].map((item, index) => (
-              <div className={`menu-item ${index === 3 ? 'active' : ''}`} key={item}>
-                <i aria-hidden="true" />{item}
-              </div>
-            ))}
-          </aside>
-          <div className="app-content">
-            <div className="app-heading">
-              <div><small>FICHA TÉCNICA</small><strong>Hambúrguer artesanal 160 g</strong></div>
-              <span>CUSTO REAL CALCULADO</span>
-            </div>
-
-            <div className="burger-pricing-grid">
-              <div className="ingredient-panel">
-                <div className="panel-title"><span>1</span><div><small>COMPOSIÇÃO DO PRODUTO</small><strong>Ingredientes e embalagem</strong></div></div>
-                <div className="ingredient-list">
-                  {ingredients.map(([name, qty, price]) => (
-                    <div key={name}><span>{name}<small style={{display:'block', opacity:.6, fontSize:'9px'}}>{qty}</small></span><b>{price}</b></div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="channel-panel">
-                <div className="panel-title"><span>2</span><div><small>RESULTADOS POR CANAL</small><strong>Preço recomendado</strong></div></div>
-                <div className="channel-result counter-result">
-                  <div><small>BALCÃO · RETIRADA</small><strong>R$ 24,90</strong></div>
-                  <span><small>MARGEM DESEJADA</small><b>35%</b></span>
-                  <span><small>CMV</small><b>39%</b></span>
-                </div>
-                <div className="channel-result ifood-channel">
-                  <div><small>IFOOD · DELIVERY APP</small><strong>R$ 29,90</strong></div>
-                  <span><small>TAXA CONSIDERADA</small><b>17,19%</b></span>
-                  <span><small>CMV</small><b>32,5%</b></span>
-                </div>
-              </div>
-            </div>
-
-            <div className="pricing-summary">
-              <div><small>CUSTO DA RECEITA</small><strong>R$ 9,71</strong></div>
-              <span>→</span>
-              <div><small>BALCÃO</small><strong>R$ 24,90</strong></div>
-              <span>→</span>
-              <div className="recommended-price"><small>IFOOD / DELIVERY APP</small><strong>R$ 29,90</strong></div>
-            </div>
-            <div className="automatic-note"><span>✓</span> + R$ 5,00 no iFood para cobrir a taxa de 17,19% e proteger sua margem.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 const painPoints = [
   {
     number: "01",
@@ -316,45 +242,31 @@ export default function Home() {
       <section className="hero" data-reveal>
         <div className="container hero-grid">
           <div className="hero-copy">
-            <div className="eyebrow"><span>✓</span> PARA HAMBURGUERIAS E LANCHONETES · PAGAMENTO ÚNICO</div>
-            <h1>Faturamento não é lucro. Descubra o <em>preço certo</em> dos seus lanches.</h1>
+            <div className="eyebrow"><span>✓</span> PARA HAMBURGUERIAS E LANCHONETES</div>
+            <h1>Seu lanche vende, mas o lucro some? Descubra o <em>preço certo</em> em 1 minuto.</h1>
             <p className="hero-lead">
-              Descubra quanto cada lanche lucra de verdade, o preço ideal para balcão e iFood e quanto você perde com o preço errado, em minutos. <strong>Bônus: 30 fichas técnicas prontas.</strong>
+              Veja o custo real, o preço ideal no balcão e no iFood e quanto o preço errado te custa por mês. <strong>Bônus: 30 fichas técnicas prontas.</strong>
             </p>
           </div>
-          <ProductMockup />
+          <div className="hero-video">
+            <div className="hero-video-frame">
+              <video controls playsInline preload="metadata" poster="/demo-precifica-mix-poster.jpg">
+                <source src="/demo-precifica-mix.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <span className="hero-video-tag">▶ Toque para ver o app calculando um X-Bacon (1 min)</span>
+          </div>
           <div className="hero-action">
             <div className="hero-benefits">
-              <span><CheckIcon /> Custo por lanche</span>
-              <span><CheckIcon /> Taxa iFood 17,19%</span>
-              <span><CheckIcon /> Bônus: 30 fichas prontas</span>
+              <span><CheckIcon /> Videoaulas + WhatsApp</span>
+              <span><CheckIcon /> 30 fichas de bônus</span>
+              <span><CheckIcon /> 7 dias de garantia</span>
             </div>
             <a className="primary-cta" href="#oferta">
-              QUERO PRECIFICAR CERTO POR R$ 47 <span>→</span>
+              QUERO PRECIFICAR CERTO <span>→</span>
             </a>
             <HeroSocialProof />
             <p className="microcopy"><span aria-hidden="true">🔒</span> Pagamento único · Suporte no WhatsApp · 7 dias de garantia: não gostou, devolvemos</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="demo-video-section" aria-labelledby="demo-title" data-reveal>
-        <div className="container demo-video-grid">
-          <div className="demo-video-copy">
-            <span className="section-kicker">VEJA FUNCIONANDO · 1 MINUTO</span>
-            <h2 id="demo-title">Assista ao Precifica Mix calculando o preço de um <em>X-Bacon de verdade.</em></h2>
-            <ul className="check-list">
-              <li><CheckIcon /><span><strong>Custo real do lanche em segundos</strong><small>Ficha técnica com perdas e embalagem.</small></span></li>
-              <li><CheckIcon /><span><strong>Preço certo no balcão e no iFood</strong><small>Com a taxa já embutida na conta.</small></span></li>
-              <li><CheckIcon /><span><strong>Quanto o preço errado custa por mês</strong><small>Veja o dinheiro que fica na mesa.</small></span></li>
-            </ul>
-            <a className="primary-cta" href="#oferta">QUERO O MEU POR R$ 47 <span>→</span></a>
-            <p className="microcopy">Videoaulas + suporte no WhatsApp + 7 dias de garantia</p>
-          </div>
-          <div className="demo-video-frame">
-            <video controls playsInline preload="metadata" poster="/demo-precifica-mix-poster.jpg">
-              <source src="/demo-precifica-mix.mp4" type="video/mp4" />
-            </video>
           </div>
         </div>
       </section>
@@ -417,7 +329,7 @@ export default function Home() {
               <li><CheckIcon /><span><strong>Margem clara por canal</strong><small>Evite perder lucro com taxas e embalagens esquecidas.</small></span></li>
               <li><CheckIcon /><span><strong>Fichas prontas de bônus</strong><small>30 fichas de hamburgueria para você adaptar e sair precificando.</small></span></li>
             </ul>
-            <a className="text-cta" href="#oferta">QUERO O MEU POR R$ 47 <span>→</span></a>
+            <a className="text-cta" href="#oferta">QUERO PRECIFICAR CERTO <span>→</span></a>
           </div>
           <MiniPricingScreen />
         </div>
@@ -539,7 +451,7 @@ export default function Home() {
       <section className="bonus-section section-space" data-reveal>
         <div className="container">
           <div className="section-heading centered">
-            <span className="section-kicker">BÔNUS INCLUÍDO NOS R$ 47</span>
+            <span className="section-kicker">BÔNUS INCLUÍDO</span>
             <h2>30 fichas técnicas prontas: <em>copie, ajuste e já saia com o preço certo.</em></h2>
             <p>Um PDF com 20 lanches, 5 porções e 5 combos. Cada ficha mostra o que vai no produto, quanto custa e por quanto vender no balcão e no iFood.</p>
           </div>
@@ -564,7 +476,7 @@ export default function Home() {
             </div>
           </div>
           <p className="bonus-note">Valores de referência do Brasil (nov/2026), com taxas de referência do iFood de 15,2% (entrega própria) e 26,2% (entrega parceira). No Precifica Mix você cadastra seus insumos e configura a taxa do seu contrato, e o app recalcula cada ficha.</p>
-          <a className="secondary-cta" href="#oferta">QUERO O SISTEMA + 30 FICHAS POR R$ 47 <span>→</span></a>
+          <a className="secondary-cta" href="#oferta">QUERO O SISTEMA + 30 FICHAS <span>→</span></a>
         </div>
       </section>
 
@@ -699,9 +611,9 @@ export default function Home() {
       <section id="oferta" className="offer-section section-space">
         <div className="container offer-wrap offer-wrap-single">
           <div className="offer-head">
-            <span className="section-kicker">OFERTA ÚNICA · PAGAMENTO ÚNICO</span>
+            <span className="section-kicker">SEU ACESSO COMPLETO</span>
             <h2>Pare de trabalhar no escuro. Veja o lucro real de cada lanche ainda hoje.</h2>
-            <p>Você coloca os custos, o Precifica Mix mostra a margem, o preço certo por canal e quanto o erro está custando por mês. Tudo por R$ 47, uma vez só, com videoaulas, suporte no WhatsApp e 7 dias de garantia: se não gostar, devolvemos o seu dinheiro.</p>
+            <p>Veja o que você leva e comece a precificar certo hoje.</p>
           </div>
           <OfferCard checkoutUrl={CHECKOUT_URL} />
         </div>
@@ -731,9 +643,9 @@ export default function Home() {
           <div>
             <span className="section-kicker">MARGEM SOB CONTROLE</span>
             <h2>Pare de perder lucro no preço do lanche.</h2>
-            <p>Por R$ 47 você leva o app, 30 fichas técnicas de bônus, videoaulas e suporte no WhatsApp. Teste por 7 dias: se não gostar, devolvemos o seu dinheiro.</p>
+            <p>App completo, 30 fichas de bônus, videoaulas e suporte no WhatsApp. Teste 7 dias: não gostou, devolvemos.</p>
           </div>
-          <a href="#oferta">QUERO MEU ACESSO POR R$ 47 <span>→</span></a>
+          <a href="#oferta">QUERO MEU ACESSO <span>→</span></a>
         </div>
       </section>
 
