@@ -75,11 +75,10 @@ export function InteractivePricingDemo() {
     <section className="interactive-demo section-space" id="demonstracao" data-reveal>
       <div className="container">
         <div className="section-heading centered">
-          <span className="section-kicker">PRECIFICAÇÃO DE UM HAMBÚRGUER NA PRÁTICA</span>
-          <h2>Veja exatamente o que o sistema considera <em>antes de sugerir o preço.</em></h2>
+          <span className="section-kicker">O APP NA PRÁTICA</span>
+          <h2>Por que um lanche que custa R$ 14,14 para fazer precisa sair por <em>R$ 28,99 no balcão e R$ 36,99 no iFood?</em></h2>
           <p>
-            O exemplo abaixo calcula um hambúrguer artesanal. O sistema reúne a ficha técnica,
-            considera as taxas de cada canal e mostra o impacto financeiro do ajuste.
+            Quando você soma apenas pão, carne e queijo, parece que está lucrando alto. Mas quando entram na conta embalagem, perdas, custos fixos e a taxa do aplicativo (como os 17,19% do iFood), o custo real sobe e o preço precisa subir junto. Veja na prática como o <strong>Precifica Mix</strong> abre essa conta automaticamente para você, antes mesmo de publicar o preço no cardápio:
           </p>
         </div>
 
@@ -139,7 +138,7 @@ export function InteractivePricingDemo() {
                 <div className="burger-channel-card">
                   <div className="burger-card-title"><b>2</b><span><small>RESULTADO POR CANAL</small><strong>Preço recomendado</strong></span></div>
                   <article><small>BALCÃO E RETIRADA</small><strong>R$ 28,99</strong><div><span>CMV</span><b>48,78%</b></div></article>
-                  <article className="ifood-demo-result"><small>IFOOD E DELIVERY APP</small><strong>R$ 36,99</strong><div><span>Taxa considerada</span><b>15%</b></div></article>
+                  <article className="ifood-demo-result"><small>IFOOD E DELIVERY APP</small><strong>R$ 36,99</strong><div><span>Taxa do canal</span><b>incluída</b></div></article>
                 </div>
               </div>
             )}
@@ -150,7 +149,7 @@ export function InteractivePricingDemo() {
                   <span>PARÂMETROS DO IFOOD</span>
                   <div><small>Custo da ficha</small><strong>R$ 14,14</strong></div>
                   <div><small>Margem desejada</small><strong>35%</strong></div>
-                  <div className="fee-highlight"><small>Taxas e comissões</small><strong>15%</strong></div>
+                  <div className="fee-highlight"><small>Taxas e comissões</small><strong>incluídas</strong></div>
                   <div><small>Embalagem extra</small><strong>R$ 0,00</strong></div>
                 </div>
                 <div className="fee-result-card">

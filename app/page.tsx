@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { OfferCard } from "./offer-plans";
+import { OfferPlans } from "./offer-plans";
+import { LazyVideo } from "./lazy-video";
 import { RecentSaleNotification } from "./recent-sale-notification";
 import { DirectWhatsAppButton } from "./direct-whatsapp-button";
 import {
@@ -47,73 +48,21 @@ function CheckIcon() {
 const painPoints = [
   {
     number: "01",
-    title: "Copiar o preço do concorrente",
-    text: "Ele tem outros custos, fornecedores e gramaturas. O preço dele pode corroer o seu lucro.",
+    title: "Copiar o preço do concorrente da região",
+    text: "O aluguel, as perdas de insumos e a estrutura do vizinho não são iguais aos seus. Copiar o preço dele sem conhecer o seu CMV é assumir o risco de trabalhar no vermelho nos horários de pico.",
   },
   {
     number: "02",
-    title: "Multiplicar o custo por dois",
-    text: "Ignora embalagem, molhos, perdas e a taxa de 17,19% do iFood que saem do seu caixa.",
+    title: "Esquecer o custo invisível da embalagem e da taxa de app",
+    text: "Cada sacola, lacre, molho extra, taxa de maquininha e comissão de delivery morde uma fatia da margem. Sem ratear isso na ficha técnica, o faturamento sobe e o caixa continua apertado.",
   },
   {
     number: "03",
-    title: "Confundir faturamento com lucro",
-    text: "Vender muito com margem errada faz a cozinha rodar e o lucro sumir no fim do mês.",
+    title: "Usar planilhas travadas que ninguém atualiza",
+    text: "O fornecedor reajusta o queijo ou o bacon na terça-feira, mas a planilha fica parada porque dá trabalho mexer nas fórmulas — e você passa semanas vendendo com margem defasada.",
   },
 ];
 
-const features = [
-  {
-    icon: "⌁",
-    title: "Custo exato por porção",
-    text: "Saiba quanto cada grama, ml ou unidade custa de verdade na receita.",
-  },
-  {
-    icon: "▤",
-    title: "Fichas técnicas claras",
-    text: "Reúna ingredientes, rendimento e embalagens sem depender de planilhas.",
-  },
-  {
-    icon: "$",
-    title: "Preço por canal de venda",
-    text: "Calcule balcão, delivery próprio e apps como iFood e 99Food com margem real.",
-  },
-  {
-    icon: "▣",
-    title: "Controle de estoque",
-    text: "Acompanhe entradas, saídas e custos dos insumos para reduzir perdas.",
-  },
-  {
-    icon: "↗",
-    title: "Atualização de custos",
-    text: "Subiu o preço do insumo? Recalcule o impacto nos produtos em poucos cliques.",
-  },
-  {
-    icon: "%",
-    title: "Lucro líquido, CMV e markup",
-    text: "Veja em cada canal a margem real, o CMV, o markup e quanto sobra em R$ por lanche.",
-  },
-  {
-    icon: "⚡",
-    title: "Simulador de choque de custos",
-    text: "Simule a alta dos insumos e veja o novo preço ideal antes de mexer no cardápio.",
-  },
-  {
-    icon: "◎",
-    title: "Preço que fecha bonito",
-    text: "Arredonde para .90, .95 ou .99 e deixe o preço pronto para publicar.",
-  },
-  {
-    icon: "◷",
-    title: "Histórico de custos",
-    text: "Acompanhe como os custos dos insumos mudaram e por que você ajustou cada preço.",
-  },
-  {
-    icon: "$",
-    title: "Quanto você ganha a mais",
-    text: "Compare o preço atual com o recomendado e veja o acréscimo de lucro por mês e por ano.",
-  },
-];
 
 const audiences = [
   "Hambúrguer artesanal",
@@ -219,7 +168,7 @@ function HeroSocialProof() {
           <strong>4,9/5</strong>
         </div>
         <p>
-          <strong>+5.000 hamburguerias e lanchonetes</strong> já precificam com o Precifica Mix
+          <strong>+5.000 donos de hamburguerias, deliverys e negócios gastronômicos</strong> já protegem sua margem com o Precifica Mix.
         </p>
       </div>
     </div>
@@ -242,17 +191,17 @@ export default function Home() {
       <section className="hero" data-reveal>
         <div className="container hero-grid">
           <div className="hero-copy">
-            <div className="eyebrow"><span>✓</span> PARA HAMBURGUERIAS E LANCHONETES</div>
-            <h1>Seu lanche vende, mas o lucro some? Descubra o <em>preço certo</em> em poucos minutos.</h1>
+            <div className="eyebrow"><span>✓</span> SISTEMA PRECIFICAÇÃO &amp; CMV LUCRATIVO</div>
+            <h1>Seu lanche vende, mas o lucro some? Descubra o <em>preço certo</em> em poucos minutos e <em>lucre mais.</em></h1>
             <p className="hero-lead">
-              Veja o custo real, o CMV, o preço ideal no balcão e no iFood e quanto o preço errado te custa por mês. <strong>Bônus: 30 fichas técnicas prontas.</strong>
+              Com o <strong>Sistema Precificação &amp; CMV Lucrativo (Precifica Mix)</strong>, você monta a ficha técnica dos seus lanches e pratos em minutos, embute custos fixos, embalagens, perdas de preparo e taxas de aplicativos na conta — e descobre o preço exato para sobrar lucro líquido de verdade em cada pedido.
             </p>
           </div>
           <div className="hero-video">
             <div className="hero-mockup">
               <div className="hero-mockup-bar">
                 <span>🍔 X-Bacon Artesanal</span>
-                <b>Custo da receita R$ 14,14</b>
+                <b>Custo R$ 14,14</b>
               </div>
               <Image
                 src="/mockup-preco-recomendado.jpg"
@@ -272,7 +221,7 @@ export default function Home() {
               <span><CheckIcon /> 7 dias de garantia</span>
             </div>
             <a className="primary-cta" href="#oferta">
-              QUERO PRECIFICAR CERTO <span>→</span>
+              QUERO DESCOBRIR MEU PREÇO IDEAL AGORA <span>→</span>
             </a>
             <HeroSocialProof />
             <p className="microcopy"><span aria-hidden="true">🔒</span> Pagamento único · Suporte no WhatsApp · 7 dias de garantia: não gostou, devolvemos</p>
@@ -291,9 +240,7 @@ export default function Home() {
           </div>
           <div className="video-showcase">
             <div className="hero-video-frame">
-              <video controls playsInline preload="none" poster="/demo-precifica-mix-poster.jpg">
-                <source src="/demo-precifica-mix.mp4" type="video/mp4" />
-              </video>
+              <LazyVideo src="/demo-precifica-mix.mp4" poster="/demo-precifica-mix-poster.jpg" />
             </div>
           </div>
         </div>
@@ -319,9 +266,8 @@ export default function Home() {
       <section className="pain-section section-space">
         <div className="container">
           <div className="section-heading centered">
-            <span className="section-kicker">O PREJUÍZO QUE NÃO APARECE</span>
-            <h2>Três erros que fazem seus pedidos <em>trabalharem contra o lucro.</em></h2>
-            <p>Quando o preço ignora embalagem, perdas ou taxas, o movimento alto não vira dinheiro no caixa.</p>
+            <span className="section-kicker">OS 3 VAZAMENTOS INVISÍVEIS</span>
+            <h2>Os 3 vazamentos silenciosos que consomem <em>o lucro do cardápio</em> todos os dias</h2>
           </div>
           <div className="pain-grid">
             {painPoints.map((item) => (
@@ -355,27 +301,9 @@ export default function Home() {
               <li><CheckIcon /><span><strong>Margem clara por canal</strong><small>Evite perder lucro com taxas e embalagens esquecidas.</small></span></li>
               <li><CheckIcon /><span><strong>Fichas prontas de bônus</strong><small>30 fichas de hamburgueria para você adaptar e sair precificando.</small></span></li>
             </ul>
-            <a className="text-cta" href="#oferta">QUERO PRECIFICAR CERTO <span>→</span></a>
+            <a className="text-cta" href="#oferta">QUERO DESCOBRIR MEU PREÇO IDEAL <span>→</span></a>
           </div>
           <MiniPricingScreen />
-        </div>
-      </section>
-
-      <section className="features-section section-space">
-        <div className="container">
-          <div className="section-heading centered">
-            <span className="section-kicker">TUDO O QUE VOCÊ PRECISA</span>
-            <h2>Tudo o que o sistema faz <em>pelo seu lucro.</em></h2>
-          </div>
-          <div className="features-grid">
-            {features.map((feature) => (
-              <article className="feature-card" key={feature.title}>
-                <span className="feature-icon">{feature.icon}</span>
-                <h3>{feature.title}</h3>
-                <p>{feature.text}</p>
-              </article>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -445,32 +373,30 @@ export default function Home() {
       <section className="comparison-section section-space">
         <div className="container">
           <div className="section-heading centered">
-            <span className="section-kicker">A DIFERENÇA NA PRÁTICA</span>
-            <h2>Achismo ou clareza na <em>hora de vender?</em></h2>
+            <span className="section-kicker">ANTES VS. DEPOIS</span>
+            <h2>A diferença entre chutar preços e <em>gerir o CMV</em> do seu negócio</h2>
           </div>
           <div className="comparison-grid">
             <article className="without-card">
-              <div className="comparison-title"><span>×</span><div><small>SEM O PRECIFICA MIX</small><strong>Decisão no escuro</strong></div></div>
+              <div className="comparison-title"><span>×</span><div><small>PRECIFICAÇÃO NO CHUTE OU PLANILHA</small><strong>Decisão no escuro</strong></div></div>
               <ul>
-                <li><b>×</b> Copia preço da concorrência</li>
-                <li><b>×</b> Não sabe o custo real da porção</li>
-                <li><b>×</b> Descobre o prejuízo tarde</li>
-                <li><b>×</b> Trava em planilhas confusas</li>
-                <li><b>×</b> Perde margem nas taxas de entrega</li>
+                <li><b>❌</b> Soma só os ingredientes principais e multiplica &ldquo;de cabeça&rdquo;</li>
+                <li><b>❌</b> Fica na dúvida se aguenta dar cupom ou frete grátis no delivery</li>
+                <li><b>❌</b> Fórmulas quebram no celular e demoram horas para atualizar</li>
+                <li><b>❌</b> Fecha o mês faturando alto, mas sem dinheiro para repor estoque</li>
               </ul>
             </article>
             <article className="with-card">
               <div className="comparison-title"><span>✓</span><div><small>COM O PRECIFICA MIX</small><strong>Decisão com margem</strong></div></div>
               <ul>
-                <li><b>✓</b> Custo exato por receita e porção</li>
-                <li><b>✓</b> Margem definida por canal de venda</li>
-                <li><b>✓</b> Corrige preços antes de perder</li>
-                <li><b>✓</b> Fichas técnicas e estoque organizados</li>
-                <li><b>✓</b> Quanto ganha a mais por mês, em R$</li>
+                <li><b>✅</b> <span><strong>Ficha técnica completa:</strong> calcula cada grama, ml e embalagem automaticamente</span></li>
+                <li><b>✅</b> <span><strong>Simulador de margem real:</strong> mostra quanto sobra líquido antes de criar promoções</span></li>
+                <li><b>✅</b> <span><strong>Atualização em poucos cliques:</strong> mudou o preço do fornecedor, os lanches que usam o insumo recalculam na hora</span></li>
+                <li><b>✅</b> <span><strong>Previsibilidade de caixa:</strong> preço de venda calculado para pagar a operação e gerar lucro real</span></li>
               </ul>
             </article>
           </div>
-          <a className="secondary-cta" href="#oferta">QUERO PRECIFICAR CERTO <span>→</span></a>
+          <a className="secondary-cta" href="#oferta">QUERO DESCOBRIR MEU PREÇO IDEAL <span>→</span></a>
         </div>
       </section>
 
@@ -525,13 +451,10 @@ export default function Home() {
             </figure>
 
             <div className="founders-copy">
-              <span className="section-kicker">QUEM ESTÁ POR TRÁS</span>
-              <h2 id="founders-title">Feito por quem vive o balcão <em>todos os dias.</em></h2>
+              <span className="section-kicker">QUEM CRIOU</span>
+              <h2 id="founders-title">Criado por quem vive a <em>rotina real</em> de operação gastronômica</h2>
               <p>
-                Criamos o Precifica Mix a partir da rotina real de alimentação: vender muito, trabalhar duro e precisar enxergar o lucro exato de cada produto sem contas complexas.
-              </p>
-              <p>
-                Unimos experiência prática de operação com tecnologia simples para você precificar rápido e focar no que gera resultado.
+                O Precifica Mix nasceu dentro da operação diária de balcão e cozinha — criado por quem cansou de ver bons negócios gastronômicos fecharem as portas não por falta de vendas, mas por erros silenciosos na hora de calcular o CMV e as taxas do delivery. Nossa missão é tirar você das planilhas confusas e colocar o controle real do seu lucro na palma da mão.
               </p>
               <div className="founders-signature">
                 <span aria-hidden="true">✓</span>
@@ -637,11 +560,11 @@ export default function Home() {
       <section id="oferta" className="offer-section section-space">
         <div className="container offer-wrap offer-wrap-single">
           <div className="offer-head">
-            <span className="section-kicker">SEU ACESSO COMPLETO</span>
-            <h2>Pare de trabalhar no escuro. Veja o lucro real de cada lanche ainda hoje.</h2>
-            <p>Veja o que você leva e comece a precificar certo hoje.</p>
+            <span className="section-kicker">SUA OFERTA</span>
+            <h2>Escolha o plano ideal para organizar sua precificação hoje</h2>
+            <p>Acesso imediato pelo celular ou computador • Pagamento único (sem mensalidade)</p>
           </div>
-          <OfferCard checkoutUrl={CHECKOUT_URL} />
+          <OfferPlans checkoutUrl={CHECKOUT_URL} />
         </div>
       </section>
 

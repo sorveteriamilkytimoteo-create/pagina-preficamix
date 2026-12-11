@@ -1039,3 +1039,27 @@ footer { padding: 34px 0; border-top: 1px solid #e5e9e7; background: #fbfcfc; }.
 .video-section { padding-top: 24px; }
 .video-showcase { display: flex; justify-content: center; margin-top: 8px; }
 .video-showcase .hero-video-frame { width: min(340px, 82vw); }
+
+
+/* Hero com headline longa, vídeo lazy e planos */
+.lazy-video-holder { width: 100%; aspect-ratio: 9 / 16; background: #062d26; }
+.lazy-video-holder video { display: block; width: 100%; aspect-ratio: 9 / 16; background: #062d26; }
+.pm-plans-offer { width: min(100%, 980px); margin-inline: auto; align-items: stretch; }
+.pm-plans-offer.pm-plans-single { grid-template-columns: minmax(0, 560px); justify-content: center; }
+.pm-plans-offer .pm-plan { padding: 30px 24px 24px; border-radius: 22px; }
+.pm-plans-offer .pm-plan-featured { box-shadow: 0 24px 60px #00000040; }
+.pm-plans-offer .pm-plan h3 { font-size: 22px; }
+.pm-plans-offer .pm-plan ul { font-size: 14px; gap: 11px; }
+.pm-plans-offer .pm-plan li small { display: block; margin-top: 2px; text-align: left; color: #5a7064; font-size: 12px; line-height: 1.45; }
+.pm-plans-offer .pm-plan-off { color: #8a9a92; }
+.pm-plans-offer .pm-plan-bonus-line { background: #fff8dc; border: 1px solid #f1dd8a; border-radius: 10px; padding: 9px 11px; }
+.pm-plans-offer .pm-plan-ribbon { right: auto; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+.pm-plans-offer .pm-plan-btn-main { font-size: 15px; padding: 18px 12px; box-shadow: 0 10px 24px #f4c93155; }
+.pm-plans-offer .pm-offer-price { margin-top: 2px; }
+.pm-plans-offer .pm-offer-guarantee { margin: 4px 0 0; }
+.pm-plans-offer .pm-offer-secure { text-align: center; color: #52715d; font-size: 11px; }
+@media (max-width: 900px) { .pm-plans-offer .pm-plan-complete { order: -1; } }
+.comparison-grid li b { font-size: 15px; }
+
+.hero-mockup-bar { white-space: nowrap; font-size: 12px; }
+.hero-mockup-bar b { font-size: 12px; }

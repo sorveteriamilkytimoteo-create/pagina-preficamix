@@ -2,72 +2,94 @@ import { TrackedCheckoutLink } from "./tracking";
 
 const OFFER_PRICE = 47;
 
-const stack = [
-  { title: "App Precifica Mix completo", text: "Custo, margem e lucro em R$ por lanche." },
-  { title: "Preço certo por canal", text: "Balcão, iFood, 99Food e maquininha." },
-  { title: "Simulador de custos", text: "A carne subiu? Veja o novo preço na hora." },
-  { title: "Impacto por mês e por ano", text: "Quanto o preço errado te custa." },
-  { title: "50 insumos prontos + estoque", text: "Comece em minutos." },
-  { title: "Videoaulas + suporte no WhatsApp", text: "Passo a passo e ajuda de verdade." },
+// Plano Essencial: só aparece quando os dois valores abaixo existem no ambiente.
+// #link-checkout-basico  →  NEXT_PUBLIC_CHECKOUT_BASICO_URL (link do checkout na Hotmart)
+// preço do plano básico   →  NEXT_PUBLIC_PRECO_BASICO (ex.: 27)
+const BASIC_URL = process.env.NEXT_PUBLIC_CHECKOUT_BASICO_URL;
+const BASIC_PRICE = Number(process.env.NEXT_PUBLIC_PRECO_BASICO);
+const HAS_BASIC = Boolean(BASIC_URL) && Number.isFinite(BASIC_PRICE) && BASIC_PRICE > 0;
+
+const basicIncluded = [
+  "Calculadora de Ficha Técnica e CMV",
+  "Cadastro de ingredientes e embalagens",
+  "Simulador básico de preço de venda",
 ];
 
-const discoveries = [
-  "Quanto cada lanche lucra de verdade",
-  "Qual item do cardápio dá prejuízo",
-  "Quanto cobrar no iFood sem perder margem",
-  "Quanto você deixa de ganhar por mês",
+const basicMissing = [
+  "Rateio automático de custos fixos e taxas de apps",
+  "Reajuste automático em cascata de fornecedores",
+  "Bônus exclusivos e suporte prioritário",
 ];
 
-export function OfferCard({ checkoutUrl }: { checkoutUrl: string }) {
+const completeIncluded = [
+  { strong: "Acesso completo ao app Precifica Mix", text: "fichas técnicas, CMV e preço por canal" },
+  { strong: "Rateio automático de custos fixos e taxas de apps", text: "embute aluguel, equipe e comissões sem conta manual" },
+  { strong: "Reajuste inteligente de fornecedores", text: "atualizou 1 insumo, os lanches que usam ele são recalculados na hora" },
+  { strong: "Videoaulas passo a passo", text: "para configurar o app do jeito certo" },
+];
+
+const completeBonus = [
+  { strong: "BÔNUS 1: 30 fichas técnicas prontas de hamburguerias", text: "20 lanches, 5 porções e 5 combos com custo e preço no balcão e no iFood" },
+  { strong: "BÔNUS 2: suporte direto no WhatsApp", text: "para ajudar na montagem do seu primeiro cardápio" },
+];
+
+export function OfferPlans({ checkoutUrl }: { checkoutUrl: string }) {
   return (
-    <div className="pm-offer" aria-label="Oferta Precifica Mix">
-      <span className="pm-offer-ribbon">KIT PREÇO CERTO</span>
-      <h3>Precificação + CMV + 30 fichas técnicas para seu lanche dar lucro.</h3>
+    <div className={`pm-plans pm-plans-offer${HAS_BASIC ? "" : " pm-plans-single"}`} aria-label="Planos do Precifica Mix">
+      {HAS_BASIC ? (
+        <article className="pm-plan pm-plan-basic">
+          <span className="pm-plan-eyebrow">PLANO ESSENCIAL</span>
+          <p>Para começar a organizar seus primeiros itens</p>
+          <div className="pm-plan-price">R$ {BASIC_PRICE}<span>,00</span></div>
+          <ul>
+            {basicIncluded.map((item) => (
+              <li key={item}>✔️ {item}</li>
+            ))}
+            {basicMissing.map((item) => (
+              <li key={item} className="pm-plan-off">❌ {item}</li>
+            ))}
+          </ul>
+          <TrackedCheckoutLink className="pm-plan-btn pm-plan-btn-outline" baseUrl={BASIC_URL as string} offerValue={BASIC_PRICE}>
+            COMEÇAR COM O PLANO ESSENCIAL
+          </TrackedCheckoutLink>
+        </article>
+      ) : null}
 
-      <div className="pm-offer-discover">
-        <b>NO PRIMEIRO DIA VOCÊ DESCOBRE</b>
-        <ul>
-          {discoveries.map((item) => (
-            <li key={item}><span aria-hidden="true">✓</span>{item}</li>
+      <article className="pm-plan pm-plan-featured pm-plan-complete" aria-label="Oferta Precifica Mix">
+        <span className="pm-plan-ribbon">MAIS ESCOLHIDO</span>
+        <span className="pm-plan-eyebrow">SISTEMA PRECIFICAÇÃO &amp; CMV LUCRATIVO</span>
+        <h3>Tudo o que você precisa para blindar sua margem no salão e no delivery</h3>
+
+        <ul className="pm-plan-list">
+          {completeIncluded.map((item) => (
+            <li key={item.strong}>✅ <strong>{item.strong}</strong> <small>{item.text}</small></li>
+          ))}
+          {completeBonus.map((item) => (
+            <li key={item.strong} className="pm-plan-bonus-line">🎁 <strong>{item.strong}</strong> <small>{item.text}</small></li>
           ))}
         </ul>
-      </div>
 
-      <ul className="pm-offer-stack">
-        {stack.map((item) => (
-          <li key={item.title}>
-            <span aria-hidden="true">✓</span>
-            <div><strong>{item.title}</strong><small>{item.text}</small></div>
-          </li>
-        ))}
-      </ul>
-
-      <div className="pm-bonus-preview pm-offer-bonus">
-        <img src="/bonus-capa-pdf.jpg" alt="Capa do bônus com 30 fichas técnicas de hamburgueria" />
-        <span>
-          <b>BÔNUS INCLUÍDO</b>
-          30 fichas técnicas prontas de hamburgueria, com custo e preço no balcão e no iFood.
-        </span>
-        <div className="pm-bonus-shots">
-          <img src="/bonus-ficha-xbacon.jpg" alt="Ficha técnica do X-Bacon" />
-          <img src="/bonus-resumo-cardapio.jpg" alt="Tabela do cardápio com preço certo" />
+        <div className="pm-offer-price">
+          <strong>R$ {OFFER_PRICE}<span>,00</span></strong>
+          <small>pagamento único · sem mensalidade · acesso imediato</small>
         </div>
-      </div>
 
-      <div className="pm-offer-guarantee">
-        <b>7</b>
-        <span><strong>Risco zero: 7 dias de garantia</strong>Não gostou? Devolvemos o seu dinheiro.</span>
-      </div>
+        <TrackedCheckoutLink className="pm-plan-btn pm-plan-btn-main" baseUrl={checkoutUrl} offerValue={OFFER_PRICE}>
+          LIBERAR ACESSO COMPLETO AGORA
+        </TrackedCheckoutLink>
 
-      <div className="pm-offer-price">
-        <strong>R$ {OFFER_PRICE}<span>,00</span></strong>
-        <small>uma vez só · sem mensalidade · acesso imediato</small>
-      </div>
-
-      <TrackedCheckoutLink className="pm-plan-btn pm-offer-btn" baseUrl={checkoutUrl} offerValue={OFFER_PRICE}>
-        QUERO PRECIFICAR CERTO →
-      </TrackedCheckoutLink>
-      <small className="pm-offer-secure">🔒 Compra segura pela Hotmart</small>
+        <div className="pm-offer-guarantee">
+          <b aria-hidden="true">7</b>
+          <span>
+            <strong>🛡️ Garantia incondicional de 7 dias</strong>
+            Teste no seu cardápio e, se não fizer sentido para o seu negócio, devolvemos 100% do seu investimento.
+          </span>
+        </div>
+        <small className="pm-offer-secure">🔒 Compra segura pela Hotmart</small>
+      </article>
     </div>
   );
 }
+
+// Mantido para compatibilidade com importações antigas.
+export const OfferCard = OfferPlans;
