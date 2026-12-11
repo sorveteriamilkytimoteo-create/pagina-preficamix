@@ -21,8 +21,8 @@ const discoveries = [
 export function OfferCard({ checkoutUrl }: { checkoutUrl: string }) {
   return (
     <div className="pm-offer" aria-label="Oferta Precifica Mix">
-      <span className="pm-offer-ribbon">TUDO O QUE VOCÊ LEVA</span>
-      <h3>Tudo para precificar seus lanches com lucro.</h3>
+      <span className="pm-offer-ribbon">KIT PREÇO CERTO</span>
+      <h3>Precificação + CMV + 30 fichas técnicas para seu lanche dar lucro.</h3>
 
       <div className="pm-offer-discover">
         <b>NO PRIMEIRO DIA VOCÊ DESCOBRE</b>

@@ -1029,3 +1029,13 @@ footer { padding: 34px 0; border-top: 1px solid #e5e9e7; background: #fbfcfc; }.
 .hero-video-frame { width: min(340px, 82vw); border-radius: 26px; overflow: hidden; background: #062d26; border: 6px solid #062d26; box-shadow: 0 28px 60px rgba(6,68,53,.3); }
 .hero-video-frame video { display: block; width: 100%; aspect-ratio: 9 / 16; background: #062d26; }
 .hero-video-tag { padding: 7px 14px; border-radius: 999px; background: #ecfbf3; color: #0b3b2e; font-size: 13px; font-weight: 800; text-align: center; }
+
+
+/* Mockup do app no topo e vídeo em seção própria */
+.hero-mockup { width: min(310px, 80vw); border-radius: 26px; overflow: hidden; background: #fff; border: 6px solid #062d26; box-shadow: 0 28px 60px rgba(6,68,53,.3); }
+.hero-mockup-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; background: #062d26; color: #fff; font-size: 13px; font-weight: 800; }
+.hero-mockup-bar b { color: #9af2c8; font-weight: 800; font-size: 12px; }
+.hero-mockup img { display: block; width: 100%; height: auto; }
+.video-section { padding-top: 24px; }
+.video-showcase { display: flex; justify-content: center; margin-top: 8px; }
+.video-showcase .hero-video-frame { width: min(340px, 82vw); }

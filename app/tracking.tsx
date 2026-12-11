@@ -334,25 +334,44 @@ export function SalesTrackingProvider() {
   useEffect(() => {
     captureTrackingParams();
 
-    if (!window.__precificaSalesTrackingInitialized) {
-      window.__precificaSalesTrackingInitialized = true;
+    const start = () => {
+      if (!window.__precificaSalesTrackingInitialized) {
+        window.__precificaSalesTrackingInitialized = true;
 
-      const trackingMode = process.env.NEXT_PUBLIC_TRACKING_MODE || "gtm";
-      const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
-      const ga4Id = process.env.NEXT_PUBLIC_GA4_ID;
-      const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
-      const utmifyPixelId = process.env.NEXT_PUBLIC_UTMIFY_PIXEL_ID;
+        const trackingMode = process.env.NEXT_PUBLIC_TRACKING_MODE || "gtm";
+        const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
+        const ga4Id = process.env.NEXT_PUBLIC_GA4_ID;
+        const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+        const utmifyPixelId = process.env.NEXT_PUBLIC_UTMIFY_PIXEL_ID;
 
-      if (trackingMode === "gtm" && gtmId) initializeGtm(gtmId);
-      if (trackingMode === "direct") {
-        if (ga4Id) initializeGa4(ga4Id);
-        if (metaPixelId) initializeMetaPixel(metaPixelId);
+        if (trackingMode === "gtm" && gtmId) initializeGtm(gtmId);
+        if (trackingMode === "direct") {
+          if (ga4Id) initializeGa4(ga4Id);
+          if (metaPixelId) initializeMetaPixel(metaPixelId);
+        }
+        if (utmifyPixelId) initializeUtmify(utmifyPixelId);
+        initializeTikTokPixel();
       }
-      if (utmifyPixelId) initializeUtmify(utmifyPixelId);
-      initializeTikTokPixel();
+
+      sendPageView();
+    };
+
+    // Os scripts de rastreamento (GTM, Utmify, TikTok) rodam no momento ocioso do
+    // navegador, no máximo 1,5 s depois do carregamento, para não competir com a
+    // renderização da página no celular. O link do checkout continua levando as UTMs
+    // porque elas são capturadas acima, direto da URL.
+    const idle = window as Window & {
+      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+      cancelIdleCallback?: (handle: number) => void;
+    };
+
+    if (idle.requestIdleCallback) {
+      const handle = idle.requestIdleCallback(start, { timeout: 1500 });
+      return () => idle.cancelIdleCallback?.(handle);
     }
 
-    sendPageView();
+    const timer = window.setTimeout(start, 800);
+    return () => window.clearTimeout(timer);
   }, []);
 
   return null;

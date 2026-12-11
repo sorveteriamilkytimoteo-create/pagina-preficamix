@@ -177,19 +177,19 @@ const faqs = [
 function MiniPricingScreen() {
   return (
     <div className="pricing-screen" aria-label="Exemplo de cálculo de preço no Precifica Mix">
-      <div className="screen-title"><span>$</span><div><small>PRECIFICAÇÃO INTELIGENTE</small><strong>Hambúrguer artesanal 160 g</strong></div></div>
+      <div className="screen-title"><span>$</span><div><small>PRECIFICAÇÃO INTELIGENTE</small><strong>X-Bacon Artesanal</strong></div></div>
       <div className="ingredient-lines">
-        <div><span>Pão brioche</span><b>R$ 1,42</b></div>
-        <div><span>Carne artesanal 160 g</span><b>R$ 4,96</b></div>
-        <div><span>Queijo e molho</span><b>R$ 2,18</b></div>
-        <div><span>Embalagem</span><b>R$ 1,15</b></div>
+        <div><span>Pão brioche</span><b>R$ 2,00</b></div>
+        <div><span>Blend bovino 150 g</span><b>R$ 6,30</b></div>
+        <div><span>Cheddar e bacon</span><b>R$ 3,64</b></div>
+        <div><span>Molho, salada e embalagem</span><b>R$ 2,20</b></div>
       </div>
       <div className="pricing-total">
-        <div><small>CUSTO TOTAL</small><strong>R$ 9,71</strong></div>
+        <div><small>CUSTO TOTAL</small><strong>R$ 14,14</strong></div>
         <span>+</span>
         <div><small>MARGEM DESEJADA</small><strong>35%</strong></div>
         <span>=</span>
-        <div className="recommended"><small>PREÇO NO BALCÃO</small><strong>R$ 24,90</strong></div>
+        <div className="recommended"><small>PREÇO NO BALCÃO</small><strong>R$ 28,99</strong></div>
       </div>
       <div className="healthy-message"><span>✓</span> Margem saudável calculada com base no custo real da receita.</div>
     </div>
@@ -243,18 +243,27 @@ export default function Home() {
         <div className="container hero-grid">
           <div className="hero-copy">
             <div className="eyebrow"><span>✓</span> PARA HAMBURGUERIAS E LANCHONETES</div>
-            <h1>Seu lanche vende, mas o lucro some? Descubra o <em>preço certo</em> em 1 minuto.</h1>
+            <h1>Seu lanche vende, mas o lucro some? Descubra o <em>preço certo</em> em poucos minutos.</h1>
             <p className="hero-lead">
-              Veja o custo real, o preço ideal no balcão e no iFood e quanto o preço errado te custa por mês. <strong>Bônus: 30 fichas técnicas prontas.</strong>
+              Veja o custo real, o CMV, o preço ideal no balcão e no iFood e quanto o preço errado te custa por mês. <strong>Bônus: 30 fichas técnicas prontas.</strong>
             </p>
           </div>
           <div className="hero-video">
-            <div className="hero-video-frame">
-              <video controls playsInline preload="metadata" poster="/demo-precifica-mix-poster.jpg">
-                <source src="/demo-precifica-mix.mp4" type="video/mp4" />
-              </video>
+            <div className="hero-mockup">
+              <div className="hero-mockup-bar">
+                <span>🍔 X-Bacon Artesanal</span>
+                <b>Custo da receita R$ 14,14</b>
+              </div>
+              <Image
+                src="/mockup-preco-recomendado.jpg"
+                alt="Tela do Precifica Mix com preço recomendado, margem real, CMV e comparativo entre balcão e iFood"
+                width={746}
+                height={1016}
+                sizes="(max-width: 900px) 82vw, 340px"
+                priority
+              />
             </div>
-            <span className="hero-video-tag">▶ Toque para ver o app calculando um X-Bacon (1 min)</span>
+            <span className="hero-video-tag">Tela real do app: preço certo, CMV e margem do lanche</span>
           </div>
           <div className="hero-action">
             <div className="hero-benefits">
@@ -267,6 +276,25 @@ export default function Home() {
             </a>
             <HeroSocialProof />
             <p className="microcopy"><span aria-hidden="true">🔒</span> Pagamento único · Suporte no WhatsApp · 7 dias de garantia: não gostou, devolvemos</p>
+          </div>
+        </div>
+      </section>
+
+      <InteractivePricingDemo />
+
+      <section className="video-section section-space" data-reveal>
+        <div className="container">
+          <div className="section-heading centered">
+            <span className="section-kicker">VEJA FUNCIONANDO</span>
+            <h2>Do insumo ao preço certo <em>em poucos minutos.</em></h2>
+            <p>Veja o app calculando um X-Bacon: custo real, CMV e preço no balcão e no iFood.</p>
+          </div>
+          <div className="video-showcase">
+            <div className="hero-video-frame">
+              <video controls playsInline preload="none" poster="/demo-precifica-mix-poster.jpg">
+                <source src="/demo-precifica-mix.mp4" type="video/mp4" />
+              </video>
+            </div>
           </div>
         </div>
       </section>
@@ -313,8 +341,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <InteractivePricingDemo />
 
       <LossCalculator />
 
@@ -527,8 +553,8 @@ export default function Home() {
                   <blockquote>“Eu não considerava a taxa de 17,19% e outros custos, e estava tendo prejuízo sem saber!”</blockquote>
                   <p>Maria Martins <small>· Sorveteria Sabor Real</small></p>
                 </div>
-                <a href="/depoimento-maria-precifica-mix.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir o depoimento completo de Maria Martins em nova aba">
-                  <Image src="/depoimento-maria-precifica-mix.png" alt="Depoimento completo de Maria Martins sobre o Precifica Mix" width={1254} height={1254} sizes="(max-width: 760px) 90vw, (max-width: 1100px) 44vw, 30vw" />
+                <a href="/depoimento-maria-precifica-mix.webp" target="_blank" rel="noopener noreferrer" aria-label="Abrir o depoimento completo de Maria Martins em nova aba">
+                  <Image src="/depoimento-maria-precifica-mix.webp" alt="Depoimento completo de Maria Martins sobre o Precifica Mix" width={1254} height={1254} sizes="(max-width: 760px) 90vw, (max-width: 1100px) 44vw, 30vw" />
                   <span>Ver depoimento completo ↗</span>
                 </a>
               </article>
@@ -549,8 +575,8 @@ export default function Home() {
                   <blockquote>“O aplicativo é excelente, muito prático.”</blockquote>
                   <p>Marcos Assis <small>· Lanchonete Ponto do Sabor</small></p>
                 </div>
-                <a href="/depoimento-marcos-precifica-mix.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir o depoimento completo de Marcos Assis em nova aba">
-                  <Image src="/depoimento-marcos-precifica-mix.png" alt="Depoimento completo de Marcos Assis sobre o Precifica Mix" width={1254} height={1254} sizes="(max-width: 760px) 90vw, (max-width: 1100px) 44vw, 30vw" />
+                <a href="/depoimento-marcos-precifica-mix.webp" target="_blank" rel="noopener noreferrer" aria-label="Abrir o depoimento completo de Marcos Assis em nova aba">
+                  <Image src="/depoimento-marcos-precifica-mix.webp" alt="Depoimento completo de Marcos Assis sobre o Precifica Mix" width={1254} height={1254} sizes="(max-width: 760px) 90vw, (max-width: 1100px) 44vw, 30vw" />
                   <span>Ver depoimento completo ↗</span>
                 </a>
               </article>

@@ -6,7 +6,7 @@ type DemoScreen = "canais" | "taxa" | "impacto";
 
 const burgerIngredients = [
   "Pão brioche",
-  "Carne de 160 g",
+  "Blend de 150 g",
   "Queijo",
   "Molho",
   "Bacon",
@@ -16,10 +16,11 @@ const burgerIngredients = [
 ];
 
 const burgerCostLines = [
-  ["Pão brioche", "1 un", "R$ 1,42"],
-  ["Carne artesanal", "160 g", "R$ 4,96"],
-  ["Queijo e molho", "1 porção", "R$ 2,18"],
-  ["Embalagem", "1 un", "R$ 1,15"],
+  ["Pão brioche", "1 un", "R$ 2,00"],
+  ["Blend bovino", "150 g", "R$ 6,30"],
+  ["Cheddar e bacon", "70 g", "R$ 3,64"],
+  ["Alface, tomate e molho", "60 g", "R$ 0,90"],
+  ["Embalagem + guardanapo", "1 un", "R$ 1,30"],
 ];
 
 const money = new Intl.NumberFormat("pt-BR", {
@@ -65,10 +66,10 @@ export function InteractivePricingDemo() {
   const label = screen === "canais" ? "Ficha e canais" : screen === "taxa" ? "Taxas do iFood" : "Impacto no lucro";
   const eyebrow = screen === "canais" ? "O QUE ESTA TELA MOSTRA" : screen === "taxa" ? "POR QUE O PREÇO MUDA NO IFOOD" : "POR QUE ISSO IMPORTA";
   const explanation = screen === "canais"
-    ? "O hambúrguer custa R$ 9,71, mas precisa de preços diferentes no balcão e no iFood para preservar a margem da operação."
+    ? "O X-Bacon custa R$ 14,14, mas precisa de preços diferentes no balcão e no iFood para preservar a margem da operação."
     : screen === "taxa"
-      ? "Os R$ 29,90 no iFood consideram a taxa de 17,19%. O sistema calcula essa diferença para evitar que a comissão saia do seu lucro."
-      : "Se o preço atual for R$ 21,90, uma correção de R$ 3 representa R$ 300 a mais em 100 vendas mensais.";
+      ? "Os R$ 36,99 no iFood já compensam a taxa do canal. O sistema calcula essa diferença para evitar que a comissão saia do seu lucro."
+      : "Se o preço atual for R$ 24,90, corrigir para R$ 28,99 representa R$ 409 a mais em 100 vendas mensais.";
 
   return (
     <section className="interactive-demo section-space" id="demonstracao" data-reveal>
@@ -120,7 +121,7 @@ export function InteractivePricingDemo() {
           </div>
           <div className="burger-demo-screen">
             <div className="burger-demo-heading">
-              <div><span>FICHA TÉCNICA</span><strong>Hambúrguer artesanal 160 g</strong></div>
+              <div><span>FICHA TÉCNICA</span><strong>X-Bacon Artesanal</strong></div>
               <small>CUSTO REAL CALCULADO</small>
             </div>
 
@@ -133,12 +134,12 @@ export function InteractivePricingDemo() {
                       <div key={name}><span>{name}<small>{quantity}</small></span><b>{cost}</b></div>
                     ))}
                   </div>
-                  <div className="burger-cost-total"><span>CUSTO TOTAL DA FICHA</span><strong>R$ 9,71</strong></div>
+                  <div className="burger-cost-total"><span>CUSTO TOTAL DA FICHA</span><strong>R$ 14,14</strong></div>
                 </div>
                 <div className="burger-channel-card">
                   <div className="burger-card-title"><b>2</b><span><small>RESULTADO POR CANAL</small><strong>Preço recomendado</strong></span></div>
-                  <article><small>BALCÃO E RETIRADA</small><strong>R$ 24,90</strong><div><span>CMV</span><b>39%</b></div></article>
-                  <article className="ifood-demo-result"><small>IFOOD E DELIVERY APP</small><strong>R$ 29,90</strong><div><span>Taxa considerada</span><b>17,19%</b></div></article>
+                  <article><small>BALCÃO E RETIRADA</small><strong>R$ 28,99</strong><div><span>CMV</span><b>48,78%</b></div></article>
+                  <article className="ifood-demo-result"><small>IFOOD E DELIVERY APP</small><strong>R$ 36,99</strong><div><span>Taxa considerada</span><b>15%</b></div></article>
                 </div>
               </div>
             )}
@@ -147,16 +148,16 @@ export function InteractivePricingDemo() {
               <div className="fee-demo-grid">
                 <div className="fee-parameters">
                   <span>PARÂMETROS DO IFOOD</span>
-                  <div><small>Custo da ficha</small><strong>R$ 9,71</strong></div>
+                  <div><small>Custo da ficha</small><strong>R$ 14,14</strong></div>
                   <div><small>Margem desejada</small><strong>35%</strong></div>
-                  <div className="fee-highlight"><small>Taxas e comissões</small><strong>17,19%</strong></div>
+                  <div className="fee-highlight"><small>Taxas e comissões</small><strong>15%</strong></div>
                   <div><small>Embalagem extra</small><strong>R$ 0,00</strong></div>
                 </div>
                 <div className="fee-result-card">
                   <span>PREÇO POR CANAL</span>
-                  <div><small>Balcão</small><strong>R$ 24,90</strong></div>
-                  <b>+ R$ 5,00</b>
-                  <div className="fee-recommended"><small>iFood</small><strong>R$ 29,90</strong></div>
+                  <div><small>Balcão</small><strong>R$ 28,99</strong></div>
+                  <b>+ R$ 8,00</b>
+                  <div className="fee-recommended"><small>iFood</small><strong>R$ 36,99</strong></div>
                   <p>Diferença calculada para compensar a taxa do canal.</p>
                 </div>
               </div>
@@ -166,15 +167,15 @@ export function InteractivePricingDemo() {
               <div className="impact-demo-grid">
                 <div className="impact-input-card">
                   <span>COMPARADOR DE PREÇO</span>
-                  <div><small>Preço praticado atualmente</small><strong>R$ 21,90</strong></div>
+                  <div><small>Preço praticado atualmente</small><strong>R$ 24,90</strong></div>
                   <div><small>Vendas mensais do produto</small><strong>100</strong></div>
                   <p>O sistema compara o preço atual com o valor recomendado.</p>
                 </div>
                 <div className="impact-result-card">
                   <span>IMPACTO FINANCEIRO</span>
-                  <div className="impact-price-change"><small>Atual</small><strong>R$ 21,90</strong><b>→</b><small>Recomendado</small><strong>R$ 24,90</strong></div>
-                  <div className="impact-values"><article><small>ACRÉSCIMO MENSAL</small><strong>R$ 300</strong></article><article><small>IMPACTO ANUAL</small><strong>R$ 3.600</strong></article></div>
-                  <p>Simulação baseada em uma diferença de R$ 3 por venda.</p>
+                  <div className="impact-price-change"><small>Atual</small><strong>R$ 24,90</strong><b>→</b><small>Recomendado</small><strong>R$ 28,99</strong></div>
+                  <div className="impact-values"><article><small>ACRÉSCIMO MENSAL</small><strong>R$ 409</strong></article><article><small>IMPACTO ANUAL</small><strong>R$ 4.908</strong></article></div>
+                  <p>Simulação baseada em uma diferença de R$ 4,09 por venda.</p>
                 </div>
               </div>
             )}
@@ -186,10 +187,10 @@ export function InteractivePricingDemo() {
         </div>
 
         <div className="proof-metrics" aria-label="Resultados da precificação demonstrada">
-          <div><span>CUSTO DA FICHA</span><strong>R$ 9,71</strong></div>
-          <div><span>PREÇO NO BALCÃO</span><strong>R$ 24,90</strong></div>
-          <div><span>PREÇO NO IFOOD</span><strong>R$ 29,90</strong></div>
-          <div><span>DIFERENÇA PROTEGIDA</span><strong>+ R$ 5,00</strong></div>
+          <div><span>CUSTO DA FICHA</span><strong>R$ 14,14</strong></div>
+          <div><span>PREÇO NO BALCÃO</span><strong>R$ 28,99</strong></div>
+          <div><span>PREÇO NO IFOOD</span><strong>R$ 36,99</strong></div>
+          <div><span>DIFERENÇA PROTEGIDA</span><strong>+ R$ 8,00</strong></div>
         </div>
 
         <div className="ingredient-proof">
