@@ -192,9 +192,9 @@ export default function Home() {
         <div className="container hero-grid">
           <div className="hero-copy">
             <div className="eyebrow"><span>✓</span> SISTEMA PRECIFICAÇÃO &amp; CMV LUCRATIVO</div>
-            <h1>Seu lanche vende, mas o lucro some? Descubra o <em>preço certo</em> em poucos minutos e <em>lucre mais.</em></h1>
+            <h1>Seu lanche vende, mas o <span className="hero-red">lucro some</span>? Descubra o <em>preço certo</em> em poucos minutos e <em>lucre mais.</em></h1>
             <p className="hero-lead">
-              Com o <strong>Sistema Precificação &amp; CMV Lucrativo (Precifica Mix)</strong>, você monta a ficha técnica dos seus lanches e pratos em minutos, embute custos fixos, embalagens, perdas de preparo e taxas de aplicativos na conta — e descobre o preço exato para sobrar lucro líquido de verdade em cada pedido.
+              Com o <strong>Sistema Precificação &amp; CMV Lucrativo (Precifica Mix)</strong>, você monta a ficha técnica dos seus lanches e pratos em minutos, embute custos fixos, embalagens, perdas de preparo e taxas de aplicativos na conta. Você descobre o preço exato para sobrar lucro líquido de verdade em cada pedido.
             </p>
           </div>
           <div className="hero-video">

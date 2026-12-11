@@ -1063,3 +1063,5 @@ footer { padding: 34px 0; border-top: 1px solid #e5e9e7; background: #fbfcfc; }.
 
 .hero-mockup-bar { white-space: nowrap; font-size: 12px; }
 .hero-mockup-bar b { font-size: 12px; }
+
+.hero h1 .hero-red { color: #d62828; }
